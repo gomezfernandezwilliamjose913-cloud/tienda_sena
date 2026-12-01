@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inicio | Tienda SENA{% endblock %}
+
+{% block contenido %}
+<section>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h1>Bienvenido a la Tienda SENA</h1>
+            <p class="text-muted mb-0">Encuentra nuestros productos disponibles.</p>
+        </div>
+        <a href="{% url 'catalogo:crear' %}" class="btn btn-success">Registrar producto</a>
+    </div>
+
+    <label for="buscador" class="form-label">Buscar productos</label>
+    <input type="search" id="buscador" class="form-control mb-4"
+           placeholder="Escribe el nombre de un producto...">
+
+    <div class="row g-4" id="listado">
+        {% for p in pagina %}
+        <div class="col-12 col-md-6 col-lg-4 item" data-nombre="{{ p.nombre|lower }}">
+            {% include 'parciales/tarjeta.html' with producto=p %}
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="alert alert-info">No hay productos registrados. Puedes agregar el primero.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <nav class="mt-4" aria-label="Paginación de productos">
+        <ul class="pagination justify-content-center">
+            {% if pagina.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ pagina.previous_page_number }}">Anterior</a>
+            </li>
+            {% endif %}
+            <li class="page-item disabled">
+                <span class="page-link">{{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+            </li>
+            {% if pagina.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ pagina.next_page_number }}">Siguiente</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+</section>
+{% endblock %}

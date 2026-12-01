@@ -1,0 +1,46 @@
+ :root {
+    --verde: #39A900;
+    --azul: #00304D;
+    --gris: #f2f4f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--gris);
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.card {
+    border: 0;
+    border-radius: 10px;
+}
+
+.card .btn {
+    margin-top: 1rem;
+}
+
+footer {
+    background: #fff;
+}
+
+@media (max-width: 575.98px) {
+    h1 {
+        font-size: 1.7rem;
+    }
+}

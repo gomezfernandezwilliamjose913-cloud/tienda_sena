@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ producto.nombre }} | Tienda SENA{% endblock %}
+
+{% block contenido %}
+<a href="{% url 'catalogo:inicio' %}" class="btn btn-outline-secondary mb-3">&larr; Volver</a>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="card-title">{{ producto.nombre }}</h1>
+        <p class="lead">${{ producto.precio|floatformat:0 }}</p>
+        <p>{{ producto.descripcion|default:"Sin descripción." }}</p>
+        {% if producto.disponible %}
+            <span class="badge bg-success">Disponible</span>
+        {% else %}
+            <span class="badge bg-danger">Agotado</span>
+        {% endif %}
+        <p class="text-muted mt-3 mb-0">
+            <small>Registrado el {{ producto.creado|date:"d/m/Y" }}</small>
+        </p>
+    </div>
+</div>
+{% endblock %}
